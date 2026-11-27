@@ -1,12 +1,12 @@
 [
   {
-    "name": "MM clean all",
+    "name": "微信进程清理",
     "description": "锁屏或从微信切走，延迟30秒后，按通话/小程序保护标记清理微信进程",
     "priority": 1,
     "delay": 30000,
     "condition": "screenOff == true || (frontPkgChanged == true && from == \"com.tencent.mm\")",
     "actions": [
-      "MM_DEBUG_LOG = 1; if (MM_DEBUG_LOG == 1) { log.log(\"[MM] trigger\"); } inCall = su.exe('dumpsys activity services com.tencent.mm | grep -q \"VoipNewForegroundService\"').code; hasCard = su.exe('dumpsys activity recents | grep -q \"AppBrandUI\"').code; if (MM_DEBUG_LOG == 1) { log.log(\"[MM] inCall=\" + inCall + \" hasCard=\" + hasCard); } r2 = su.exe('list=$(ps -o pid=,args= | grep \"com.tencent.mm\" | grep -v grep); [' + inCall + ' -eq 0 ] && list=$(echo \"$list\" | grep \":\"); [' + hasCard + ' -eq 0 ] && list=$(echo \"$list\" | grep -v \":appbrand\"); pids=$(echo \"$list\" | cut -d\" \" -f1); [ -z \"$pids\" ] && exit 0; echo \"$pids\" | xargs -r kill -9; [ $? -eq 0 ] && exit 1 || exit 2').code; if (r2 == 1) { ui.showShortToast(\"💬❄️\"); } else if (r2 == 2) { ui.showShortToast(\"💬🤔\"); log.log(\"[MM] kill failed\"); } if (MM_DEBUG_LOG == 1) { log.log(\"[MM] done\"); }"
+      "MM_DEBUG_LOG = 1; if (MM_DEBUG_LOG == 1) { log.log(\"[MM] trigger\"); } inCall = su.exe('dumpsys activity services com.tencent.mm | grep -q \"VoipNewForegroundService\"').code; hasCard = su.exe('dumpsys activity recents | grep -q \"AppBrandUI\"').code; if (MM_DEBUG_LOG == 1) { log.log(\"[MM] inCall=\" + inCall + \" hasCard=\" + hasCard); i = (inCall == 0) ? \"✅\" : \"❌\"; h = (hasCard == 0) ? \"✅\" : \"❌\"; ui.showShortToast(i + h); } rr = su.exe('list=$(ps -o pid=,args= | grep \"com.tencent.mm\" | grep -v grep); [ ' + inCall + ' -eq 0 ] && list=$(echo \"$list\" | grep \":\"); [ ' + hasCard + ' -eq 0 ] && list=$(echo \"$list\" | grep -v \":appbrand\"); pids=$(echo \"$list\" | cut -d\" \" -f1); [ -z \"$pids\" ] && exit 0; echo \"$list\"; echo \"$pids\" | xargs -r kill -9; [ $? -eq 0 ] && exit 1 || exit 2'); r2 = rr.code; if (MM_DEBUG_LOG == 1) { log.log(\"[MM] kill list=\" + rr.out); } if (r2 == 1) { ui.showShortToast(\"💬❄️\"); } else if (r2 == 2) { ui.showShortToast(\"💬🤔\"); log.log(\"[MM] kill failed\"); } if (MM_DEBUG_LOG == 1) { log.log(\"[MM] done\"); }"
     ]
   }
 ]

@@ -15,7 +15,7 @@ compile_one() {
 
 # compile_one <源文件> <产物文件> <name> <desc> <priority> <delay> <condition>
 compile_one wechat_clean.mvel wechat_clean.json \
-    "MM clean all" \
+    "微信进程清理" \
     "锁屏或从微信切走，延迟30秒后，按通话/小程序保护标记清理微信进程" \
     1 \
     30000 \
